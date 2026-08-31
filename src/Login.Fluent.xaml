@@ -1,0 +1,77 @@
+<ui:FluentWindow
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    Title="Teste de Conectividade das Juntas"
+    Width="460" Height="600"
+    ResizeMode="NoResize"
+    WindowStartupLocation="CenterScreen"
+    WindowBackdropType="Mica"
+    WindowCornerPreference="Round"
+    ExtendsContentIntoTitleBar="True"
+    Background="{DynamicResource ApplicationBackgroundBrush}">
+
+    <ui:FluentWindow.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Tema.Fluent.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ui:FluentWindow.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0" Title="Teste de Conectividade das Juntas" />
+
+        <Grid Grid.Row="1" Opacity="0">
+            <Grid.RenderTransform>
+                <TranslateTransform Y="14" />
+            </Grid.RenderTransform>
+            <Grid.Triggers>
+                <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.28" />
+                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                             From="14" To="0" Duration="0:0:0.28">
+                                <DoubleAnimation.EasingFunction>
+                                    <CubicEase EasingMode="EaseOut" />
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Grid.Triggers>
+
+            <ui:Card Margin="28,8,28,28" VerticalAlignment="Center">
+                <StackPanel>
+                    <Image x:Name="ImgLogo" Height="108" Margin="0,4,0,20" Stretch="Uniform" />
+
+                    <ui:TextBlock FontTypography="Title" TextAlignment="Center" TextWrapping="Wrap"
+                                  Text="Teste de Conectividade das Juntas" />
+
+                    <ui:TextBlock FontTypography="Body" TextAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                  Margin="0,8,0,24" TextWrapping="Wrap"
+                                  Text="Selecione o t&#233;cnico respons&#225;vel para entrar." />
+
+                    <ui:TextBlock FontTypography="Caption" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                  Margin="2,0,0,4" Text="T&#201;CNICO RESPONS&#193;VEL" />
+
+                    <ComboBox x:Name="CmbTecnico" Height="36" FontSize="14" HorizontalAlignment="Stretch" />
+
+                    <ui:Button x:Name="BtnEntrar" Content="Entrar" Appearance="Primary"
+                               HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                               Height="40" Margin="0,22,0,0" IsEnabled="False" IsDefault="True" />
+                </StackPanel>
+            </ui:Card>
+
+            <ui:TextBlock VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,14"
+                          FontTypography="Caption" Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                          Text="MOCK &#8212; prot&#243;tipo de interface. Sem autentica&#231;&#227;o e sem testes reais de rede." />
+        </Grid>
+    </Grid>
+</ui:FluentWindow>

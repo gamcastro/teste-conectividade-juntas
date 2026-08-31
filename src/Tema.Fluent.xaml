@@ -1,0 +1,92 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+
+    <!-- ==========================================================
+         Tema visual - WPF-UI (Fluent / Windows 11)
+         Theme = Light  (troque para Dark se quiser)
+         ========================================================== -->
+
+    <ResourceDictionary.MergedDictionaries>
+        <ui:ThemesDictionary Theme="Light" />
+        <ui:ControlsDictionary />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- Cor de hover do menu, identica a da versao Metro -->
+    <SolidColorBrush x:Key="Nav.Hover"    Color="#FFF1D2" />
+    <SolidColorBrush x:Key="Nav.Pressed"  Color="#F7E4B0" />
+    <SolidColorBrush x:Key="Nav.Selecionado" Color="#FFF7E6" />
+
+    <!-- Botao do menu lateral (template proprio: hover amarelo + barra de acento no item ativo) -->
+    <Style x:Key="BotaoNav" TargetType="Button">
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Margin" Value="6,2" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="6" />
+                        <Border x:Name="accent" Width="3" HorizontalAlignment="Left" Margin="0,8"
+                                CornerRadius="1.5" Background="{DynamicResource AccentFillColorDefaultBrush}"
+                                Visibility="Collapsed" />
+                        <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center"
+                                          HorizontalAlignment="Left" RecognizesAccessKey="True" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Tag" Value="sel">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource Nav.Selecionado}" />
+                            <Setter TargetName="accent" Property="Visibility" Value="Visible" />
+                            <Setter Property="FontWeight" Value="SemiBold" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource Nav.Hover}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource Nav.Pressed}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Titulo de secao dentro dos cartoes -->
+    <Style x:Key="TituloSecao" TargetType="ui:TextBlock">
+        <Setter Property="FontTypography" Value="Subtitle" />
+        <Setter Property="Margin" Value="0,0,0,4" />
+    </Style>
+
+    <Style x:Key="TextoSuave" TargetType="ui:TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Margin" Value="0,0,0,4" />
+    </Style>
+
+    <!-- Linhas da grade de Juntas com cor por status -->
+    <Style x:Key="LinhaJunta" TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Status}" Value="OK">
+                <Setter Property="Background" Value="#E6F4EA" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Status}" Value="Falha">
+                <Setter Property="Background" Value="#FCE8E8" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Status}" Value="Latencia alta">
+                <Setter Property="Background" Value="#FFF4E5" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+</ResourceDictionary>

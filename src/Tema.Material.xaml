@@ -1,0 +1,92 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ==========================================================
+         Tema visual - MaterialDesignInXamlToolkit
+         Paleta: Primary = Blue  |  Secondary/Accent = Amber
+         Trocar os dois arquivos de cor abaixo para mudar a paleta.
+         ========================================================== -->
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Light.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/MaterialDesignColors;component/Themes/Recommended/Primary/MaterialDesignColor.Blue.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/MaterialDesignColors;component/Themes/Recommended/Accent/MaterialDesignColor.Amber.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Defaults.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- Cor de hover do menu, identica a da versao Metro -->
+    <SolidColorBrush x:Key="Nav.Hover"       Color="#FFF1D2" />
+    <SolidColorBrush x:Key="Nav.Pressed"     Color="#F7E4B0" />
+    <SolidColorBrush x:Key="Nav.Selecionado" Color="#FFF7E6" />
+
+    <!-- Botao do menu lateral (template proprio: hover amarelo + barra de acento no item ativo) -->
+    <Style x:Key="BotaoNav" TargetType="Button">
+        <Setter Property="Height" Value="42" />
+        <Setter Property="Margin" Value="6,2" />
+        <Setter Property="Padding" Value="14,0" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="{DynamicResource MaterialDesignBody}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="4" />
+                        <Border x:Name="accent" Width="3" HorizontalAlignment="Left" Margin="0,9"
+                                CornerRadius="1.5" Background="{DynamicResource SecondaryHueMidBrush}"
+                                Visibility="Collapsed" />
+                        <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center"
+                                          HorizontalAlignment="Left" RecognizesAccessKey="True" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Tag" Value="sel">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource Nav.Selecionado}" />
+                            <Setter TargetName="accent" Property="Visibility" Value="Visible" />
+                            <Setter Property="FontWeight" Value="SemiBold" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource Nav.Hover}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource Nav.Pressed}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Titulo de secao dentro dos cartoes -->
+    <Style x:Key="TituloSecao" TargetType="TextBlock" BasedOn="{StaticResource MaterialDesignHeadline6TextBlock}">
+        <Setter Property="Margin" Value="0,0,0,10" />
+    </Style>
+
+    <Style x:Key="TextoSuave" TargetType="TextBlock" BasedOn="{StaticResource MaterialDesignBody2TextBlock}">
+        <Setter Property="Opacity" Value="0.72" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <!-- Linhas da grade de Juntas com cor por status -->
+    <Style x:Key="LinhaJunta" TargetType="DataGridRow" BasedOn="{StaticResource MaterialDesignDataGridRow}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Status}" Value="OK">
+                <Setter Property="Background" Value="#E8F5E9" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Status}" Value="Falha">
+                <Setter Property="Background" Value="#FFEBEE" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Status}" Value="Latencia alta">
+                <Setter Property="Background" Value="#FFF8E1" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+</ResourceDictionary>

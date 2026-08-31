@@ -1,0 +1,5 @@
+# Projeto Windows (PowerShell 5.1 + WPF) - manter CRLF
+*.ps1   text eol=crlf
+*.xaml  text eol=crlf
+*.md    text eol=crlf
+*.png   binary

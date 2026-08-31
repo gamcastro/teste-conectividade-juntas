@@ -1,0 +1,79 @@
+<Window
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    Title="Teste de Conectividade das Juntas"
+    Width="460" Height="600"
+    ResizeMode="NoResize"
+    WindowStartupLocation="CenterScreen"
+    Background="{DynamicResource MaterialDesignPaper}"
+    TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+    TextElement.FontWeight="Regular"
+    TextElement.FontSize="13"
+    FontFamily="{DynamicResource MaterialDesignFont}"
+    TextOptions.TextFormattingMode="Ideal"
+    TextOptions.TextRenderingMode="Auto">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Tema.Material.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid Opacity="0">
+        <Grid.RenderTransform>
+            <TranslateTransform Y="14" />
+        </Grid.RenderTransform>
+        <Grid.Triggers>
+            <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.28" />
+                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                         From="14" To="0" Duration="0:0:0.28">
+                            <DoubleAnimation.EasingFunction>
+                                <CubicEase EasingMode="EaseOut" />
+                            </DoubleAnimation.EasingFunction>
+                        </DoubleAnimation>
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+        </Grid.Triggers>
+        <materialDesign:Card Width="390" Padding="28" UniformCornerRadius="8"
+                            VerticalAlignment="Center" HorizontalAlignment="Center"
+                            materialDesign:ShadowAssist.ShadowDepth="Depth2">
+            <StackPanel>
+                <Image x:Name="ImgLogo" Height="108" Margin="0,0,0,20" Stretch="Uniform" />
+
+                <TextBlock Style="{StaticResource MaterialDesignHeadline5TextBlock}"
+                           TextAlignment="Center" TextWrapping="Wrap"
+                           Text="Teste de Conectividade das Juntas" />
+
+                <TextBlock Style="{StaticResource MaterialDesignBody2TextBlock}"
+                           TextAlignment="Center" Opacity="0.7" Margin="0,8,0,26"
+                           Text="Selecione o t&#233;cnico respons&#225;vel para entrar." />
+
+                <ComboBox x:Name="CmbTecnico"
+                          Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                          materialDesign:HintAssist.Hint="T&#233;cnico respons&#225;vel"
+                          FontSize="14" />
+
+                <Button x:Name="BtnEntrar"
+                        Style="{StaticResource MaterialDesignRaisedButton}"
+                        Height="42" Margin="0,26,0,0"
+                        IsEnabled="False" IsDefault="True">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="LoginVariant" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <TextBlock Text="ENTRAR" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </materialDesign:Card>
+
+        <TextBlock VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,14"
+                   Opacity="0.55" FontSize="11"
+                   Text="MOCK &#8212; prot&#243;tipo de interface. Sem autentica&#231;&#227;o e sem testes reais de rede." />
+    </Grid>
+</Window>

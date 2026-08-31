@@ -1,0 +1,16 @@
+# DLLs de terceiros - reconstruidas por Restaurar-Dependencias.ps1
+/lib/
+*.dll
+*.pdb
+
+# Saidas / temporarios
+*.user
+.vs/
+bin/
+obj/
+*.log
+
+# SO
+Thumbs.db
+desktop.ini
+.DS_Store
